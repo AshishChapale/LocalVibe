@@ -1,0 +1,189 @@
+.people-container {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 32px 20px;
+}
+
+.people-header {
+    background: linear-gradient(135deg, #7c3aed, #4f46e5);
+    color: white;
+    padding: 32px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+}
+
+.people-header h1 {
+    font-size: 28px;
+    margin: 12px 0 8px;
+}
+
+.people-header p {
+    margin: 0;
+    opacity: 0.9;
+}
+
+.people-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 14px 18px;
+    color: #64748b;
+    margin-bottom: 24px;
+}
+
+.people-search:focus-within {
+    border-color: #7c3aed;
+    box-shadow: 0 0 0 3px #ede9fe;
+}
+
+.people-search input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #1e293b;
+    font-size: 15px;
+}
+
+.people-section {
+    background: white;
+    padding: 24px;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    margin-bottom: 24px;
+}
+
+.people-section h2 {
+    font-size: 20px;
+    color: #1e293b;
+    margin: 0 0 18px;
+}
+
+.people-section > p {
+    color: #64748b;
+}
+
+.person-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.person-card:last-child {
+    border-bottom: none;
+}
+
+.person-avatar {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #ede9fe;
+    color: #7c3aed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+
+.person-info {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.person-info h3 {
+    font-size: 16px;
+    color: #1e293b;
+    margin: 0 0 4px;
+}
+
+.person-info p {
+    font-size: 13px;
+    color: #64748b;
+    margin: 0;
+}
+
+.follow-btn,
+.unfollow-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 16px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.follow-btn {
+    background: #7c3aed;
+    border: 1px solid #7c3aed;
+    color: white;
+}
+
+.follow-btn:hover {
+    background: #6d28d9;
+}
+
+.unfollow-btn {
+    background: white;
+    color: #64748b;
+    border: 1px solid #cbd5e1;
+}
+
+.unfollow-btn:hover {
+    background: #fef2f2;
+    color: #dc2626;
+    border-color: #fecaca;
+}
+
+.follow-btn:disabled,
+.unfollow-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.people-error {
+    background: #fef2f2;
+    color: #dc2626;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+@media (max-width: 600px) {
+    .people-container {
+        padding: 20px 12px;
+    }
+
+    .people-header {
+        padding: 24px;
+    }
+
+    .people-section {
+        padding: 16px;
+    }
+
+    .person-card {
+        gap: 10px;
+    }
+
+    .person-avatar {
+        width: 40px;
+        height: 40px;
+    }
+
+    .follow-btn,
+    .unfollow-btn {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+}

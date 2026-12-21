@@ -1,0 +1,40 @@
+.create-event-container {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 30px 24px 50px;
+}
+
+.create-event-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #4f46e5;
+    text-decoration: none;
+    font-weight: 600;
+    margin-bottom: 24px;
+}
+
+.create-event-header {
+    margin-bottom: 30px;
+}
+
+.create-event-header h1 {
+    font-size: 34px;
+    color: #0f172a;
+    margin: 0 0 10px;
+}
+
+.create-event-header p {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .create-event-container {
+        padding: 20px 16px;
+    }
+
+    .create-event-header h1 {
+        font-size: 28px;
+    }
+}

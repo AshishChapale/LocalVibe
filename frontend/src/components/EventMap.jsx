@@ -1,4 +1,7 @@
-import { useState, useEffect } from "react";
+import L from "leaflet";
+import { useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
+
 import {
     MapContainer,
     TileLayer,
@@ -7,8 +10,32 @@ import {
     useMap,
     Circle
 } from "react-leaflet";
-import "leaflet/dist/leaflet.css";
 
+import "leaflet/dist/leaflet.css";
+const defaultIcon = new L.Icon.Default();
+const featuredIcon = L.divIcon({
+    className: "featured-map-marker",
+    html: `
+        <div style="
+            background: #f59e0b;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 3px solid white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+            color: white;
+            font-size: 23px;
+        ">
+            ★
+        </div>
+    `,
+    iconSize: [44, 44],
+    iconAnchor: [22, 22],
+    popupAnchor: [0, -24]
+});
 
 function RecenterMap({ location }) {
     const map = useMap();
@@ -22,177 +49,131 @@ function RecenterMap({ location }) {
     return null;
 }
 
-function EventMap() {
-    const [radius, setRadius] = useState(5);
-    const [events, setEvents] = useState([]);
-    const [userLocation, setUserLocation] = useState(null);
-    const [category, setCategory] = useState("All");
-    const [dateFilter, setDateFilter] = useState("upcoming");
-    const [loading, setLoading] = useState(false);
-    const [error, setError] = useState(null);
-    const [locationError, setLocationError] = useState(null);
+function FocusEvent({ event }) {
+    const map = useMap();
 
     useEffect(() => {
-        navigator.geolocation.getCurrentPosition(
-            (position) => {
-                const latitude = position.coords.latitude;
-                const longitude = position.coords.longitude;
+        if (event) {
+            const [lng, lat] = event.location.coordinates;
 
-                setUserLocation([latitude, longitude]);
+            map.flyTo([lat, lng], 15, {
+                duration: 0.8
+            });
+        }
+    }, [event, map]);
 
-                console.log("User location:", latitude, longitude);
-            },
-            (error) => {
-                setLocationError(
-                    "Location unavailable. Showing events near Pune instead."
-                );
+    return null;
+}
 
-                setUserLocation([18.5204, 73.8567]);
+function EventMarker({ event, selectedEvent, onSelectEvent }) {
 
-                console.error("Location error:", error.message);
-            }
-        );
-    }, []);
+
+    const markerRef = useRef(null);
 
     useEffect(() => {
-        if (!userLocation) return;
+        if (selectedEvent?._id === event._id) {
+            markerRef.current?.openPopup();
+        }
+    }, [selectedEvent, event._id]);
 
-        const fetchEvents = async () => {
-            setLoading(true);
-            setError(null);
-            try {
-                const [lat, lng] = userLocation;
-
-                const response = await fetch(
-                    `http://localhost:5000/api/events/nearby?lat=${lat}&lng=${lng}&radius=${radius}&category=${category}&dateFilter=${dateFilter}`
-                );
-
-                if (!response.ok) {
-                    throw new Error("Failed to fetch nearby events");
-                }
-
-                const data = await response.json();
-
-                setEvents(data);
-                console.log("Nearby events:", data);
-
-            } catch (error) {
-                setError(error.message);
-                console.error("Error fetching events:", error);
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchEvents();
-    }, [userLocation, radius, category, dateFilter]);
     return (
-        <>
-            <label>Search Radius: </label>
+        <Marker
+            ref={markerRef}
+            icon={event.isFeatured ? featuredIcon : defaultIcon}
+            zIndexOffset={event.isFeatured ? 1000 : 0}
+            position={[
+                event.location.coordinates[1],
+                event.location.coordinates[0]
+            ]}
+            eventHandlers={{
+                click: () => onSelectEvent(event)
+            }}
+        >
+            <Popup>
+                {event.isFeatured && (
+                    <strong>⭐ Featured Event</strong>
+                )}
 
-            <select
-                value={radius}
-                onChange={(e) => setRadius(Number(e.target.value))}
-            >
-                <option value={5}>5 km</option>
-                <option value={10}>10 km</option>
-                <option value={15}>15 km</option>
-                <option value={20}>20 km</option>
-            </select>
+                <h3>{event.title}</h3>
 
-            <label>Category: </label>
+                <p>Category: {event.category}</p>
 
-            <select
-                value={category}
-                onChange={(e) => setCategory(e.target.value)}
-            >
-                <option value="All">All Categories</option>
-                <option value="Music">Music</option>
-                <option value="Sports">Sports</option>
-                <option value="Food">Food</option>
-                <option value="Art">Art</option>
-                <option value="Community">Community</option>
-            </select>
-            <select
-                value={dateFilter}
-                onChange={(e) => setDateFilter(e.target.value)}
-            >
-                <option value="All Upcoming">All Upcoming</option>
-                <option value="Today">Today</option>
-                <option value="Tommorrow">Tommorrow</option>
-                <option value="weekend">This Weekend</option>
-            </select>
-
-            {loading && (
-                <p>Finding events near you...</p>
-            )}
-
-            {!loading && error && (
-                <p style={{ color: "red" }}>
-                    {error}
+                <p>
+                    {event.price === 0
+                        ? "Free"
+                        : `₹${event.price}`}
                 </p>
-            )}
 
-            {!loading && !error && userLocation && events.length === 0 && (
-                <p>No nearby events found. Try changing your filters.</p>
-            )}
+                <p>{event.address}</p>
 
-            {!loading && !error && events.length > 0 && (
-                <p>{events.length} nearby events found.</p>
-            )}
-            {locationError && (
-                <p style={{ color: "red" }}>
-                    {locationError}
-                </p>
-            )}
+                <Link to={`/events/${event._id}`}>
+                    View event details
+                </Link>
+            </Popup>
+        </Marker>
+    );
+}
 
-            <MapContainer
-                center={[18.5204, 73.8567]}
-                zoom={13}
-                style={{ height: "500px", width: "100%" }}
-            >
-                <RecenterMap location={userLocation} />
-                {userLocation && (
+function EventMap({
+    events = [],
+    userLocation,
+    radius = 5,
+    locationError,
+    selectedEvent,
+    onSelectEvent = () => { }
+}) {
+    return (
+        <MapContainer
+            center={[18.5204, 73.8567]}
+            zoom={13}
+            style={{
+                height: "550px",
+                width: "100%",
+                borderRadius: "12px"
+            }}
+        >
+            <TileLayer
+                url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+                attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            />
+
+            <RecenterMap location={userLocation} />
+
+            <FocusEvent event={selectedEvent} />
+
+            {userLocation && (
+                <>
                     <Circle
                         center={userLocation}
                         radius={radius * 1000}
                         pathOptions={{
-                            color: "blue",
-                            fillColor: "blue",
+                            color: "#4f46e5",
+                            fillColor: "#6366f1",
                             fillOpacity: 0.1
                         }}
                     />
-                )}
-                {userLocation && (
+
                     <Marker position={userLocation}>
                         <Popup>
-                            {locationError ? "Default search location" : "You are here"}
+                            {locationError
+                                ? "Default search location"
+                                : "You are here"}
                         </Popup>
                     </Marker>
-                )}
-                <TileLayer
-                    url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-                    attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                </>
+            )}
+
+            {events.map(event => (
+                <EventMarker
+                    key={event._id}
+                    event={event}
+                    selectedEvent={selectedEvent}
+                    onSelectEvent={onSelectEvent}
                 />
-                {events.map((event) => (
-                    <Marker
-                        key={event._id}
-                        position={[
-                            event.location.coordinates[1],
-                            event.location.coordinates[0]
-                        ]}
-                    >
-                        <Popup>
-                            <h3>{event.title}</h3>
-                            <p>Category: {event.category}</p>
-                            <p>Price: ₹{event.price}</p>
-                            <p>{event.description}</p>
-                        </Popup>
-                    </Marker>
-                ))}
-            </MapContainer>
-        </>
+            ))}
+
+        </MapContainer>
     );
 }
 
-export default EventMap; 
+export default EventMap;

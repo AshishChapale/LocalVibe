@@ -1,0 +1,163 @@
+.profile-container {
+    max-width: 850px;
+    margin: auto;
+    padding: 32px 24px;
+}
+
+.profile-header {
+    margin-bottom: 28px;
+}
+
+.profile-header h1 {
+    font-size: 32px;
+    color: #0f172a;
+    margin: 0 0 8px;
+}
+
+.profile-header p {
+    color: #64748b;
+}
+
+.profile-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 24px;
+}
+
+.profile-avatar {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6366f1, #9333ea);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.profile-card h2 {
+    color: #0f172a;
+}
+
+.profile-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #64748b;
+    margin-top: 15px;
+    overflow-wrap: anywhere;
+}
+
+.interest-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #4f46e5;
+}
+
+.interest-heading h2 {
+    margin: 0;
+}
+
+.interest-description {
+    color: #64748b;
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+.interest-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.interest-option {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 24px 10px;
+    border: 1px solid #e2e8f0;
+    background: white;
+    border-radius: 12px;
+    color: #64748b;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.interest-option:hover {
+    border-color: #818cf8;
+    background: #f8fafc;
+}
+
+.interest-option.selected {
+    background: #eef2ff;
+    border-color: #6366f1;
+    color: #4f46e5;
+}
+
+.interest-check {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+.interest-count {
+    font-size: 14px;
+    color: #64748b;
+    margin: 20px 0;
+}
+
+.profile-save {
+    background: #4f46e5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 24px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.profile-save:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.profile-success {
+    background: #dcfce7;
+    color: #15803d;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.profile-error {
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+    .profile-container {
+        padding: 20px 16px;
+    }
+
+    .profile-card {
+        padding: 18px;
+    }
+
+    .interest-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .profile-save {
+        width: 100%;
+    }
+}

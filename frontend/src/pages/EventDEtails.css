@@ -1,0 +1,274 @@
+.details-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px 24px 50px;
+}
+
+.details-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #4f46e5;
+    text-decoration: none;
+    font-weight: 600;
+    margin-bottom: 24px;
+}
+
+.details-banner {
+    position: relative;
+    overflow: hidden;
+    min-height: 240px;
+    display: flex;
+    align-items: flex-end;
+    padding: 35px;
+    background: linear-gradient(135deg, #1e1b4b, #6366f1);
+    border-radius: 18px;
+    color: white;
+    margin-bottom: 26px;
+}
+
+.details-banner img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.4;
+}
+
+.details-banner-content {
+    position: relative;
+    z-index: 1;
+}
+
+.details-banner h1 {
+    font-size: clamp(28px, 4vw, 44px);
+    margin: 10px 0;
+}
+
+.details-featured {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #fef3c7;
+    color: #92400e;
+    padding: 7px 12px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.details-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.details-main {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.details-panel {
+    padding: 24px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+}
+
+.details-panel h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 21px;
+    margin: 0 0 22px;
+}
+
+.details-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.details-info svg {
+    color: #4f46e5;
+    flex-shrink: 0;
+}
+
+.details-info p {
+    color: #64748b;
+    margin: 5px 0 0;
+    font-size: 14px;
+}
+
+.details-description {
+    color: #475569;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.rsvp-panel {
+    position: sticky;
+    top: 20px;
+}
+
+.entry-label {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.rsvp-panel .entry-price {
+    font-size: 32px;
+    color: #15803d;
+    margin: 8px 0 24px;
+}
+
+.rsvp-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 13px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.going-button {
+    background: #4f46e5;
+    color: white;
+    border: 1px solid #4f46e5;
+}
+
+.interested-button {
+    background: white;
+    color: #4f46e5;
+    border: 1px solid #c7d2fe;
+}
+
+.rsvp-active {
+    background: #15803d;
+    border-color: #15803d;
+}
+
+.interested-active {
+    background: #fef3c7;
+    color: #92400e;
+    border-color: #f59e0b;
+}
+
+.rsvp-button:disabled,
+.cancel-rsvp:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.cancel-rsvp {
+    display: block;
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: #dc2626;
+    cursor: pointer;
+    padding: 10px;
+}
+
+.rsvp-counts {
+    display: flex;
+    justify-content: space-around;
+    border-top: 1px solid #e2e8f0;
+    margin-top: 20px;
+    padding-top: 20px;
+}
+
+.rsvp-counts div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.rsvp-counts strong {
+    font-size: 25px;
+}
+
+.rsvp-counts span {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.attendee-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.attendee-list span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    background: #eef2ff;
+    color: #4338ca;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.attendee-list p,
+.rsvp-note {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.rsvp-error {
+    color: #dc2626;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .details-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .rsvp-panel {
+        position: static;
+        grid-row: 1;
+    }
+
+    .details-container {
+        padding: 20px 16px;
+    }
+
+    .details-banner {
+        padding: 24px;
+    }
+}
+
+.friends-going {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    margin-top: 16px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 12px;
+    color: #15803d;
+}
+
+.friends-going strong {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.friends-going p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #166534;
+}

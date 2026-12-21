@@ -22,7 +22,7 @@ const defaultIcon = L.icon({
     iconAnchor: [12, 41],
     popupAnchor: [1, -34],
     shadowSize: [41, 41]
-});const featuredIcon = L.divIcon({
+}); const featuredIcon = L.divIcon({
     className: "featured-map-marker",
     html: `
         <div style="
@@ -162,12 +162,8 @@ function EventMap({
                         }}
                     />
 
-                    <Marker position={userLocation}>
-                        <Popup>
-                            {locationError
-                                ? "Default search location"
-                                : "You are here"}
-                        </Popup>
+                    <Marker position={userLocation} icon={defaultIcon}>
+                        <Popup>You are here</Popup>
                     </Marker>
                 </>
             )}

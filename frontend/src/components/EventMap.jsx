@@ -1,7 +1,9 @@
 import L from "leaflet";
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-
+import markerIcon from "leaflet/dist/images/marker-icon.png";
+import markerIconRetina from "leaflet/dist/images/marker-icon-2x.png";
+import markerShadow from "leaflet/dist/images/marker-shadow.png";
 import {
     MapContainer,
     TileLayer,
@@ -12,8 +14,15 @@ import {
 } from "react-leaflet";
 
 import "leaflet/dist/leaflet.css";
-const defaultIcon = new L.Icon.Default();
-const featuredIcon = L.divIcon({
+const defaultIcon = L.icon({
+    iconUrl: markerIcon,
+    iconRetinaUrl: markerIconRetina,
+    shadowUrl: markerShadow,
+    iconSize: [25, 41],
+    iconAnchor: [12, 41],
+    popupAnchor: [1, -34],
+    shadowSize: [41, 41]
+});const featuredIcon = L.divIcon({
     className: "featured-map-marker",
     html: `
         <div style="

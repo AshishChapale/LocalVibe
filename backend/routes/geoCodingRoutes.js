@@ -3,7 +3,8 @@ const { rateLimit } = require("express-rate-limit");
 const {
     autocompleteAddress,
     reverseGeocode
-} = require("../controllers/geocodingController"); const { protect } = require("../middleware/authMiddleware");
+} = require("../controllers/geoCodingController");
+ const { protect } = require("../middleware/authMiddleware");
 
 const router = express.Router();
 
